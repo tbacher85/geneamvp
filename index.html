@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeneaNet - Ancestor Profile</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            margin: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .profile-panel {
+            width: 35%;
+            padding: 25px;
+            border-right: 1px solid #ddd;
+            background-color: #fff;
+            box-sizing: border-box;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+        .demo-panel {
+            width: 65%;
+            padding: 25px;
+            box-sizing: border-box;
+            background-color: #fafafa;
+        }
+        h1 {
+            color: #2c5e9e;
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        .profile-image {
+            border: 1px solid #ddd;
+            padding: 3px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .fact {
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .label {
+            font-weight: bold;
+            color: #2c5e9e;
+            display: inline-block;
+            width: 100px;
+        }
+        .section-title {
+            color: #2c5e9e;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        .story-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .story-card h3 {
+            margin-top: 0;
+            color: #2c5e9e;
+        }
+        .story-date {
+            color: #777;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .story-image {
+            max-width: 100%;
+            height: auto;
+            margin-top: 15px;
+            border: 1px solid #eee;
+        }
+        .caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT SIDE: Simulated GeneaNet Profile -->
+    <div class="profile-panel">
+        <h1>Élise Leroux (1905 - 1982)</h1>
+        <img class="profile-image" src="https://placehold.co/200x250?text=Portrait+Unavailable" alt="Portrait of Élise Leroux" width="200">
+        
+        <div class="fact"><span class="label">Born:</span> 15 April 1905, Bordeaux, Gironde, France</div>
+        <div class="fact"><span class="label">Died:</span> 22 June 1982, Paris, France</div>
+        <div class="fact"><span class="label">Married:</span> Robert Moreau, 1930, Bordeaux</div>
+        <div class="fact"><span class="label">Occupation:</span> Seamstress</div>
+        <div class="fact"><span class="label">Residences:</span> Bordeaux (1905-1935), Paris (1935-1982)</div>
+        
+        <h2 class="section-title">Family</h2>
+        <div class="fact"><span class="label">Father:</span> Michel Leroux (1878-1942)</div>
+        <div class="fact"><span class="label">Mother:</span> Sophie Blanchard (1882-1960)</div>
+        <div class="fact"><span class="label">Siblings:</span> 2 brothers, 1 sister</div>
+        <div class="fact"><span class="label">Children:</span> 3 (Jeanne, Pierre, Claude)</div>
+        
+        <p><em>Simulated profile for demonstration purposes</em></p>
+    </div>
+
+    <!-- RIGHT SIDE: Proposed Historical Context Integration -->
+    <div class="demo-panel">
+        <h2 class="section-title">Historical Context</h2>
+        <p>Stories and images from Bordeaux during Élise's early life (1900s-1920s)</p>
+        
+        <div id="historical-context-widget">
+            <p class="loading">Loading historical context...</p>
+        </div>
+
+        <script>
+            // Simulated API response with real historical images
+            setTimeout(function() {
+                const historicalStories = [
+                    {
+                        title: "The Quays of Bordeaux",
+                        date: "circa 1905",
+                        text: "The bustling port of Bordeaux at the turn of the century. This is the view Élise's parents would have seen when they came into the city. The quays were the lifeblood of the city's economy, with ships carrying goods from around the world.",
+                        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Bordeaux_1830_-_Quai_des_Chartrons.jpg/1280px-Bordeaux_1830_-_Quai_des_Chartrons.jpg",
+                        caption: "Bordeaux quays in the early 20th century (Public Domain)"
+                    },
+                    {
+                        title: "The Grand Théâtre",
+                        date: "Early 1900s",
+                        text: "The Grand Théâtre of Bordeaux, a centerpiece of cultural life in the city. Perhaps Élise attended performances here or passed it daily on her way to work as a seamstress.",
+                        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Grand_th%C3%A9%C3%A2tre_de_Bordeaux_2011.jpg/1280px-Grand_th%C3%A9%C3%A2tre_de_Bordeaux_2011.jpg",
+                        caption: "Grand Théâtre of Bordeaux (Credit: Wikimedia Commons)"
+                    },
+                    {
+                        title: "Bordeaux Tramway",
+                        date: "1910s",
+                        text: "The electric tramway system was introduced in Bordeaux in the late 19th century. By Élise's childhood, these trams were a common sight throughout the city, connecting different neighborhoods.",
+                        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Tramway_de_Bordeaux_Place_des_Quinconces.jpg/1280px-Tramway_de_Bordeaux_Place_des_Quinconces.jpg",
+                        caption: "Early 20th century tram in Bordeaux (Public Domain)"
+                    },
+                    {
+                        title: "Market Day in Bordeaux",
+                        date: "1920s",
+                        text: "Typical market scene in Bordeaux during the 1920s. As a young woman, Élise might have visited similar markets to buy food for her family or materials for her sewing work.",
+                        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/French_Street_Market_2.jpg/1280px-French_Street_Market_2.jpg",
+                        caption: "Traditional French market (Credit: Wikimedia Commons)"
+                    }
+                ];
+
+                const widgetContainer = document.getElementById('historical-context-widget');
+                widgetContainer.innerHTML = ''; // Clear loading message
+
+                historicalStories.forEach(function(story) {
+                    const storyCard = document.createElement('div');
+                    storyCard.className = 'story-card';
+                    storyCard.innerHTML = `
+                        <h3>${story.title}</h3>
+                        <div class="story-date">${story.date}</div>
+                        <p>${story.text}</p>
+                        <img class="story-image" src="${story.image}" alt="${story.title}">
+                        <div class="caption">${story.caption}</div>
+                    `;
+                    widgetContainer.appendChild(storyCard);
+                });
+
+            }, 1000); // Simulate network delay
+        </script>
+    </div>
+
+</body>
+</html>
